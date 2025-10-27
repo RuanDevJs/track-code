@@ -1,17 +1,15 @@
 import { knex } from "@/app/database/config";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-
 interface IContext {
   params: Promise<{
     id: string;
   }>
 }
 
-
 export async function GET(request: NextRequest, context: IContext) {
   const paramsSchema = z.object({
-    id: z.uuid("Erro ao gerar QRCode - ID do produto está inválido").min(5, "Erro ao gerar QRCode - ID do produto está muito curto"),
+    id: z.uuid("Erro ao buscar produto - ID do produto está inválido").min(5, "Erro ao buscar produto - ID do produto está muito curto"),
   });
 
   const contextParams = await context.params;

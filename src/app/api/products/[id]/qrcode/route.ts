@@ -6,6 +6,7 @@ import qrcode from "qrcode";
 import path from 'path';
 
 import { z } from "zod";
+import { knex } from "@/app/database/config";
 
 interface IContext {
   params: Promise<{
@@ -35,13 +36,18 @@ export async function GET(request: NextRequest, context: IContext) {
     return NextResponse.json({ errors: params.error.issues.map(error => error.message) }, { status: 400 })
   }
 
+  const product = await knex("product").select("producer_id", "codebar").where("id", params.data.id).first();
+  const { producer_id, codebar } = product;
+  console.log(product)
+
   const bufferResult = await checkIfQRCodeAlreadyExists(params.data.id);
+  const URL = `http://192.168.0.13:3000/register-sale/${producer_id}/${codebar}`;
 
   if (bufferResult === undefined) {
-    await qrcode.toFile(`./src/assets/${params.data.id}.png`, "http://192.168.0.13:3000/api/products");
+    await qrcode.toFile(`./src/assets/${params.data.id}.png`, URL);
   }
 
-  const data = await qrcode.toBuffer("http://192.168.0.13:3000/api/products");
+  const data = await qrcode.toBuffer(URL);
   return new NextResponse(data, {
     status: 200,
     headers: {
