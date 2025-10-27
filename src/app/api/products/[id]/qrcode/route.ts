@@ -1,0 +1,53 @@
+import { NextRequest, NextResponse } from "next/server";
+
+import fs from "fs";
+
+import qrcode from "qrcode";
+import path from 'path';
+
+import { z } from "zod";
+
+interface IContext {
+  params: Promise<{
+    id: string;
+  }>
+}
+
+async function checkIfQRCodeAlreadyExists(productId: string) {
+  try {
+    const imagePath = path.join(`${process.cwd()}/src/assets/${productId}.png`);
+    const imageBuffer = fs.readFileSync(imagePath);
+    return imageBuffer;
+  } catch {
+    console.error("QRCode não foi cadastrado no servidor!");
+    return undefined;
+  }
+}
+
+export async function GET(request: NextRequest, context: IContext) {
+  const paramsSchema = z.object({
+    id: z.uuid("Erro ao gerar QRCode - ID do produto está inválido").min(5, "Erro ao gerar QRCode - ID do produto está muito curto"),
+  });
+  const contextParams = await context.params;
+  const params = await paramsSchema.safeParseAsync(contextParams);
+
+  if (!params.success) {
+    return NextResponse.json({ errors: params.error.issues.map(error => error.message) }, { status: 400 })
+  }
+
+  const bufferResult = await checkIfQRCodeAlreadyExists(params.data.id);
+
+  if (bufferResult === undefined) {
+    await qrcode.toFile(`./src/assets/${params.data.id}.png`, "http://192.168.0.13:3000/api/products");
+  }
+
+  const data = await qrcode.toBuffer("http://192.168.0.13:3000/api/products");
+  return new NextResponse(data, {
+    status: 200,
+    headers: {
+      "Content-Type": "image/png",
+      "Content-Length": data.length.toString(),
+      "Cache-Control": "no-store",
+    },
+  });
+}

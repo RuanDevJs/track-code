@@ -1,53 +1,47 @@
 import { knex } from "@/app/database/config";
 import { NextRequest, NextResponse } from "next/server";
-import { ImageResponse } from "next/og"
 
 import crypto from "crypto";
 import { z } from "zod";
 
-import qrcode from "qrcode";
-
-import path from 'path';
-import fs from "fs";
-
-const imagePath = path.join(__dirname, '../../../../../../qrcode.png'); // Adjust path as needed
-const imageBuffer = fs.readFileSync(imagePath);
-console.log(imagePath)
-
-const producerPayloadSchema = z.object({
-  producer_id: z.uuid(),
-  name: z.string(),
-  codebar: z.string(),
-  price: z.number(),
-});
+async function checkIfCodebarAlreadyExists(codebar: string) {
+  const product = await knex("product").select("codebar").where("codebar", codebar).first();
+  if (product === undefined) return true; // It means that email does not exists, so can return true
+  else {
+    return false;
+  }
+}
 
 export async function GET() {
   const products = await knex("product").select("*")
-  const data = await qrcode.toBuffer("http://192.168.0.13:3000/api/products");
-
-  return new NextResponse(data, {
-    status: 200,
-    headers: {
-      "Content-Type": "image/png",
-      "Content-Length": data.length.toString(),
-      "Cache-Control": "no-store",
-    },
-  });
+  return NextResponse.json({ products }, { status: 200 })
 }
 
-
 export async function POST(request: NextRequest) {
-  const body = await request.json();
-  const payload = producerPayloadSchema.safeParse(body);
-
-  if (!payload.success) {
-    return NextResponse.json({ errors: payload.error.issues }, { status: 400 })
-  }
-
-  await knex("product").insert({
-    id: crypto.randomUUID(),
-    ...payload.data
+  const producerPayloadSchema = z.object({
+    producer_id: z.uuid(),
+    name: z.string(),
+    codebar: z.string().refine(async (value) => await checkIfCodebarAlreadyExists(value), "Erro ao cadastrar produto - código de barra já cadastrado em outro produto!"),
+    price: z.number(),
   });
 
-  return NextResponse.json({ created: true }, { status: 201 })
+  const body = await request.json();
+  const payload = await producerPayloadSchema.safeParseAsync(body);
+
+  if (!payload.success) {
+    return NextResponse.json({ errors: payload.error.issues.map(error => error.message) }, { status: 400 })
+  }
+
+  try {
+    await knex("product").insert({
+      id: crypto.randomUUID(),
+      ...payload.data
+    });
+
+    return NextResponse.json({ created: true }, { status: 201 })
+  } catch (error) {
+    if (error instanceof Error) {
+      return NextResponse.json({ errors: [error.message] }, { status: 400 })
+    }
+  }
 }
