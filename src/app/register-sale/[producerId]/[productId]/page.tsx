@@ -16,8 +16,8 @@ type TypeRegisterSaleSchema = z.infer<typeof registerSaleSchema>;
 
 export default function RegisterSale() {
   const params = useParams();
-  const { register, handleSubmit, formState } = useForm({
-    resolver: zodResolver(registerSaleSchema)
+  const { register, handleSubmit } = useForm({
+    resolver: zodResolver(registerSaleSchema),
   });
 
   function onSubmit(formValues: TypeRegisterSaleSchema) {

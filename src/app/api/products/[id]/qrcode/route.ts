@@ -36,12 +36,12 @@ export async function GET(request: NextRequest, context: IContext) {
     return NextResponse.json({ errors: params.error.issues.map(error => error.message) }, { status: 400 })
   }
 
-  const product = await knex("product").select("producer_id", "codebar").where("id", params.data.id).first();
-  const { producer_id, codebar } = product;
+  const product = await knex("product").select("producer_id", "id").where("id", params.data.id).first();
+  const { producer_id, id } = product;
   console.log(product)
 
   const bufferResult = await checkIfQRCodeAlreadyExists(params.data.id);
-  const URL = `http://192.168.0.13:3000/register-sale/${producer_id}/${codebar}`;
+  const URL = `http://192.168.0.13:3000/register-sale/${producer_id}/${id}`;
 
   if (bufferResult === undefined) {
     await qrcode.toFile(`./src/assets/${params.data.id}.png`, URL);
