@@ -21,8 +21,8 @@ export async function POST(request: NextRequest) {
     producer_id: z.uuid("Erro ao registrar a venda - ID do fabricante inválido!").min(5, "Erro ao registrar a venda - ID do fabricante muito curto!"),
     region: z.enum(["NORTE", "NORDESTE", "CENTRO-OESTE", "SUDESTE", "SUL"], "Erro ao registrar a venda - Região inválida!"),
     super_market: z.string().min(2, "Erro ao registrar a venda - nome do supermercado muito curto!"),
-    price: z.number(),
-    quantity: z.number().min(1, "Erro ao registrar a venda - quantidade vendida deve ser maior ou igual a 1!")
+    price: z.number("Erro ao registrar a venda - preço do produto está inválido!"),
+    quantity: z.number("Erro ao registrar a venda - quantidade do produto está inválido!").min(1, "Erro ao registrar a venda - quantidade vendida deve ser maior ou igual a 1!")
   });
 
   const body = await request.json();

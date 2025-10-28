@@ -41,7 +41,7 @@ export async function GET(request: NextRequest, context: IContext) {
   console.log(product)
 
   const bufferResult = await checkIfQRCodeAlreadyExists(params.data.id);
-  const URL = `http://192.168.0.13:3000/register-sale/${producer_id}/${id}`;
+  const URL = `${process.env.QRCODE_REDIRECT_URL}/register-sale/${producer_id}/${id}`;
 
   if (bufferResult === undefined) {
     await qrcode.toFile(`./src/assets/${params.data.id}.png`, URL);

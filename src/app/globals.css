@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "primereact/resources/themes/lara-light-cyan/theme.css"
+  layer(primereact);
 
 :root {
   --background: #ffffff;

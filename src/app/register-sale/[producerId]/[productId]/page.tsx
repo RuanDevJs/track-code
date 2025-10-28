@@ -1,9 +1,18 @@
 "use client"
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod";
+import axios from "axios";
+import { Toast } from "primereact/toast";
+import { useRef } from "react";
+
+const paramsSchema = z.object({
+  producerId: z.uuid().min(5),
+  productId: z.uuid().min(5)
+})
 
 const registerSaleSchema = z.object({
   region: z.enum(["NORTE", "NORDESTE", "CENTRO-OESTE", "SUDESTE", "SUL"], "Erro ao registrar a venda - Região inválida!"),
@@ -16,12 +25,30 @@ type TypeRegisterSaleSchema = z.infer<typeof registerSaleSchema>;
 
 export default function RegisterSale() {
   const params = useParams();
-  const { register, handleSubmit } = useForm({
+  const router = useRouter();
+  const toastRef = useRef<Toast>(null);
+
+  const { register, handleSubmit, reset } = useForm({
     resolver: zodResolver(registerSaleSchema),
   });
 
-  function onSubmit(formValues: TypeRegisterSaleSchema) {
-    console.log("Enviou")
+  const parsedParams = paramsSchema.safeParse(params);
+  if (!parsedParams.success) return router.replace("/not-found");
+
+  async function onSubmit(formValues: TypeRegisterSaleSchema) {
+    if (!toastRef.current) return;
+
+    const URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/sales`
+
+    await axios.post(URL, {
+      ...formValues,
+      price: Number(formValues.price),
+      product_id: parsedParams.data?.productId,
+      producer_id: parsedParams.data?.producerId
+    })
+
+    toastRef.current.show({ severity: "success", summary: "Venda registrada no sistema", detail: "A venda acaba de ser registrada no sistema Trackcode!" })
+    reset();
   }
 
   return (
@@ -38,7 +65,7 @@ export default function RegisterSale() {
           </div>
           <div>
             <label htmlFor="#" className="font-medium text-xl text-black block pb-1.5">Preço unitário: </label>
-            <input {...register("price")} className="px-3 py-3.5 w-full bg-gray-100 rounded text-lg font-normal text-zinc-700" disabled value={"R$ 19,90"} />
+            <input {...register("price")} className="px-3 py-3.5 w-full bg-gray-100 rounded text-lg font-normal text-zinc-700" disabled value={19.90} />
           </div>
           <div>
             <label htmlFor="#" className="font-medium text-xl text-black block pb-1.5">Quantidade: </label>
@@ -60,6 +87,7 @@ export default function RegisterSale() {
           </button>
         </div>
       </form>
+      <Toast ref={toastRef} />
     </main>
   )
 }
