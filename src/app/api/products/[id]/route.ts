@@ -19,6 +19,12 @@ export async function GET(request: NextRequest, context: IContext) {
     return NextResponse.json({ errors: params.error.issues.map(error => error.message) }, { status: 400 })
   }
 
+  if (request.nextUrl.searchParams.has("search")) {
+    const product = await knex("product").select("id", "price").where("id", params.data.id).first();
+
+    return NextResponse.json({ product })
+  }
+
   const product = await knex("product").select("*").where("id", params.data.id).first();
 
   return NextResponse.json({ product })

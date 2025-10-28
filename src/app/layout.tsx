@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { PrimeReactProvider } from "primereact/api"
 
 import "./globals.css";
+import QueryClientProvider from "./QueryClientProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,9 +30,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <PrimeReactProvider>
-          {children}
-        </PrimeReactProvider>
+        <QueryClientProvider>
+          <PrimeReactProvider>
+            {children}
+          </PrimeReactProvider>
+        </QueryClientProvider>
       </body>
     </html>
   );
