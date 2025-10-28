@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod";
 import axios, { AxiosError } from "axios";
 import { Toast } from "primereact/toast";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import Loading from "@/app/Loading";
 
