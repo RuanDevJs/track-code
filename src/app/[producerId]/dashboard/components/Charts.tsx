@@ -152,8 +152,8 @@ export function ChartDays({ sales }: { sales: Sale[] }) {
 
   useEffect(() => {
     const data = calcularResumoGeralVendas(sales);
-    const labels = [...data.diaMaisVendido, ...data.diaMenosVendido];
-    const valores = [...data.diaMaisVendido, ...data.diaMenosVendido];
+    const labels = [data.diaMaisVendido[0], data.diaMenosVendido[0]];
+    const valores = [data.diaMaisVendido[1], data.diaMenosVendido[1]];
 
     setChartData({
       labels,

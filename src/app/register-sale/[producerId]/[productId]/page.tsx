@@ -87,7 +87,7 @@ export default function RegisterSale() {
   async function onSubmit(formValues: TypeRegisterSaleSchema) {
     await registerSaleMutation.mutateAsync({ ...formValues, producer_id: params.producerId, product_id: params.productId })
   }
-  console.log(formState.errors)
+
   if (isLoading && !isFetched) return <Loading />
 
   if (data)

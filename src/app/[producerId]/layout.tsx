@@ -1,4 +1,3 @@
-"use client";
 import Link from 'next/link'
 
 export default function layout({ children }: React.PropsWithChildren) {
@@ -13,7 +12,7 @@ export default function layout({ children }: React.PropsWithChildren) {
             <Link href={`/6a91d2b0-326d-4011-9579-c83acee30fff/dashboard`} className='font-normal text-lg block'>Dashboard de produtos</Link>
           </li>
           <li>
-            <Link href="#" className='font-normal text-lg block'>Produtos cadastrados</Link>
+            <Link href={`/6a91d2b0-326d-4011-9579-c83acee30fff/products`} className='font-normal text-lg block'>Produtos cadastrados</Link>
           </li>
         </ul>
       </nav>

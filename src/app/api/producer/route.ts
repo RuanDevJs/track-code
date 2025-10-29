@@ -12,8 +12,16 @@ async function checkIfEmailAlreadyExists(email: string) {
   }
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   const producers = await knex("producer").select("*");
+
+  if (request.nextUrl.searchParams.has("email")) {
+    const email = request.nextUrl.searchParams.get("email");
+    const producer = await knex("producer").select("*").where("email", email).first();
+    if (producer && producer.id) return NextResponse.json({ producer }, { status: 200 })
+    return NextResponse.json({ errors: ["Fabricante não encontrado!"] }, { status: 404 })
+  }
+
   return NextResponse.json({ producers }, { status: 200 })
 }
 
