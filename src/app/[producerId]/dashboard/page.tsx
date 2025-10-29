@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import Loading from "@/app/Loading";
 import Link from "next/link";
+import ChartLucroPorRegiao from "./components/Chart";
 
 
 type TypeParams = {
@@ -254,6 +255,16 @@ export default function Dashboard() {
       <div className="mt-3.5">
         <h1 className="text-3xl text-zinc-700 uppercase border-b border-b-gray-300 pb-3.5">Vendas por Região — Visão Geral</h1>
         <div className="grid grid-cols-2 gap-5 mt-3.5">
+          <div className="bg-orange-400 p-3.5 rounded" style={{ gridColumn: 'span 2' }}>
+            <h2 className="text-2xl text-center text-white font-bold">LUCRO POR REGIÃO</h2>
+            <ul className="flex items-center justify-center gap-3.5 mt-3.5">
+              <li className="text-white text-3xl bg-amber-700 py-1 px-3.5 rounded-full">
+                {summary.totalDeVendas.toLocaleString("pt-BR", {
+                  currency: "BRL",
+                  style: "currency"
+                })}</li>
+            </ul>
+          </div>
           <div className="bg-orange-400 p-3.5 rounded">
             <h2 className="text-2xl text-center text-white font-bold">REGIÕES MAIS VENDIDA</h2>
             <ul className="flex items-center justify-center gap-3.5 mt-3.5">
@@ -275,12 +286,21 @@ export default function Dashboard() {
             </ul>
           </div>
           <div className="bg-orange-400 p-3.5 rounded">
-            <h2 className="text-2xl text-center text-white font-bold">REGIÕES MAIS VENDIDA</h2>
+            <h2 className="text-2xl text-center text-white font-bold">LUCRO POR REGIÃO</h2>
             <ul className="flex items-center justify-center gap-3.5 mt-3.5">
-              {summary.regioesMaisVendas.map(region => <li className="text-white text-lg bg-amber-700 py-1 px-3.5 rounded-full" key={region}>{region}</li>)}
+              {Object.entries(summary.quantidadePorRegiao).map(([region, regionTotal]) => {
+                return <li className="text-white text-lg bg-amber-700 py-1 px-3.5 rounded-full">{region}: {regionTotal.toLocaleString("pt-BR", {
+                  currency: "BRL",
+                  style: "currency"
+                })}</li>
+              })}
             </ul>
           </div>
         </div>
+      </div>
+      <div className="mt-10">
+        <h1 className="text-3xl text-zinc-700 uppercase border-b border-b-gray-300 pb-3.5">Vendas por Região — Gráfico</h1>
+        <ChartLucroPorRegiao sales={sales} />
       </div>
     </main>
   )
