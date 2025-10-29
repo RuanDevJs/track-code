@@ -5,6 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 
 import { useParams } from "next/navigation";
 import Loading from "@/app/Loading";
+import Link from "next/link";
+
 
 type TypeParams = {
   producerId: string;
@@ -25,7 +27,6 @@ interface ISales {
 interface IResponse {
   sales: ISales[];
 }
-
 
 function calculateSales(sales: ISales[]) {
   const regioesTotais: Record<string, number> = {};
@@ -249,7 +250,38 @@ export default function Dashboard() {
   const summary = calculateSummary(sales);
 
   return (
-    <main>
+    <main className="p-5">
+      <div className="mt-3.5">
+        <h1 className="text-3xl text-zinc-700 uppercase border-b border-b-gray-300 pb-3.5">Vendas por Região — Visão Geral</h1>
+        <div className="grid grid-cols-2 gap-5 mt-3.5">
+          <div className="bg-orange-400 p-3.5 rounded">
+            <h2 className="text-2xl text-center text-white font-bold">REGIÕES MAIS VENDIDA</h2>
+            <ul className="flex items-center justify-center gap-3.5 mt-3.5">
+              {summary.regioesMaisVendas.map(region => <li className="text-white text-lg bg-amber-700 py-1 px-3.5 rounded-full" key={region}>{region}</li>)}
+            </ul>
+          </div>
+          <div className="bg-orange-500 p-3.5 rounded">
+            <h2 className="text-2xl text-center text-white font-bold">REGIÕES MENOS VENDIDA</h2>
+            <ul className="flex items-center justify-center gap-3.5 mt-3.5">
+              {summary.regioesMenosVendas.map(region => <li className="text-white text-lg bg-gray-700 py-1 px-3.5 rounded-full" key={region}>{region}</li>)}
+            </ul>
+          </div>
+          <div className="bg-orange-500 p-3.5 rounded">
+            <h2 className="text-2xl text-center text-white font-bold">QUANTIDADE POR REGIÃO</h2>
+            <ul className="flex items-center justify-center gap-3.5 mt-3.5">
+              {Object.entries(summary.quantidadePorRegiao).map(([region, regionTotal]) => {
+                return <li className="text-white text-lg bg-amber-700 py-1 px-3.5 rounded-full">{region}: {regionTotal} unidades</li>
+              })}
+            </ul>
+          </div>
+          <div className="bg-orange-400 p-3.5 rounded">
+            <h2 className="text-2xl text-center text-white font-bold">REGIÕES MAIS VENDIDA</h2>
+            <ul className="flex items-center justify-center gap-3.5 mt-3.5">
+              {summary.regioesMaisVendas.map(region => <li className="text-white text-lg bg-amber-700 py-1 px-3.5 rounded-full" key={region}>{region}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
     </main>
   )
 }
@@ -258,8 +290,8 @@ export default function Dashboard() {
 //   regioesMaisVendas: ['NORTE', 'SUDESTE'],
 //   regioesMenosVendas: ['CENTRO-OESTE'],
 //   quantidadePorRegiao: { NORTE: 8, SUDESTE: 8, 'CENTRO-OESTE': 6 },
-//   totalDeVendas: 437.8,
 //   lucroPorRegiao: { NORTE: 159.2, SUDESTE: 159.2, 'CENTRO-OESTE': 119.4 },
+//   totalDeVendas: 437.8,
 //   produtosMaisVendidos: [
 //     { name: 'Coca Cola 2L', quantidade: 14, regiaoMaisVendida: 'NORTE', supermercadoMaisVendido: 'Supernosso' }
 //   ],
