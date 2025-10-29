@@ -62,7 +62,7 @@ export default function RegisterSale() {
   })
 
   const toastRef = useRef<Toast>(null);
-  const { register, handleSubmit, reset } = useForm({
+  const { register, handleSubmit, reset, formState } = useForm({
     resolver: zodResolver(registerSaleSchema),
   });
 
@@ -87,48 +87,49 @@ export default function RegisterSale() {
   async function onSubmit(formValues: TypeRegisterSaleSchema) {
     await registerSaleMutation.mutateAsync({ ...formValues, producer_id: params.producerId, product_id: params.productId })
   }
-
+  console.log(formState.errors)
   if (isLoading && !isFetched) return <Loading />
 
-  return (
-    <main>
-      <header className="px-5 py-10 text-center bg-zinc-950">
-        <h1 className="font-semibold text-5xl text-white py-3.5">Trackcode</h1>
-        <p className="font-normal text-lg text-gray-400">Cadastre sua venda com QR Code de forma rápida e segura!</p>
-      </header>
-      <form className="px-5 py-10" onSubmit={handleSubmit(onSubmit)}>
-        <div className="2xl:w-[520px] m-auto space-y-5">
-          <div>
-            <label htmlFor="#" className="font-medium text-lg 2xl:text-xl text-black block pb-1.5">Rede de Supermercado: </label>
-            <input {...register("super_market")} placeholder="Nome da rede se supermercado: " className="px-3 py-3.5 w-full bg-gray-100 rounded text-lg font-normal text-zinc-700" />
+  if (data)
+    return (
+      <main>
+        <header className="px-5 py-10 text-center bg-zinc-950">
+          <h1 className="font-semibold text-5xl text-white py-3.5">Trackcode</h1>
+          <p className="font-normal text-lg text-gray-400">Cadastre sua venda com QR Code de forma rápida e segura!</p>
+        </header>
+        <form className="px-5 py-10" onSubmit={handleSubmit(onSubmit)}>
+          <div className="2xl:w-[520px] m-auto space-y-5">
+            <div>
+              <label htmlFor="#" className="font-medium text-lg 2xl:text-xl text-black block pb-1.5">Rede de Supermercado: </label>
+              <input {...register("super_market")} placeholder="Nome da rede se supermercado: " className="px-3 py-3.5 w-full bg-gray-100 rounded text-lg font-normal text-zinc-700" />
+            </div>
+            <div>
+              <label htmlFor="#" className="font-medium text-xl text-black block pb-1.5">Preço unitário: </label>
+              <input {...register("price", { valueAsNumber: true })} value={data?.product.price} placeholder={data && data.product ? data.product.price.toString() : "0"} className="px-3 py-3.5 w-full bg-gray-100 rounded text-lg font-normal text-zinc-700" disabled />
+            </div>
+            <div>
+              <label htmlFor="#" className="font-medium text-xl text-black block pb-1.5">Quantidade: </label>
+              <input {...register("quantity", { valueAsNumber: true })} type="number" className="px-3 py-3.5 w-full bg-gray-100 rounded text-lg font-normal text-zinc-700" placeholder="Quantidade vendida: " min={1} />
+            </div>
+            <div>
+              <label htmlFor="#" className="font-medium text-xl text-black block pb-1.5">Região: </label>
+              <select {...register("region")} className="px-3 py-3.5 w-full bg-gray-100 rounded text-lg font-normal text-zinc-700">
+                <option value="Selecione uma região" label="Selecione uma região" disabled defaultChecked={true}></option>
+                <option value="NORTE" label="NORTE" />
+                <option value="NORDESTE" label="NORDESTE" />
+                <option value="CENTRO-OESTE" label="CENTRO-OESTE" />
+                <option value="SUDESTE" label="SUDESTE" />
+                <option value="SUL" label="SUL" />
+              </select>
+            </div>
+            <button className="px-3 py-3.5 w-full bg-zinc-900 rounded text-xl font-medium text-white cursor-pointer hover:bg-black transition">
+              Registrar Venda
+            </button>
           </div>
-          <div>
-            <label htmlFor="#" className="font-medium text-xl text-black block pb-1.5">Preço unitário: </label>
-            <input {...register("price", { valueAsNumber: true })} placeholder={data && data.product ? data.product.price.toString() : "0"} className="px-3 py-3.5 w-full bg-gray-100 rounded text-lg font-normal text-zinc-700" disabled />
-          </div>
-          <div>
-            <label htmlFor="#" className="font-medium text-xl text-black block pb-1.5">Quantidade: </label>
-            <input {...register("quantity", { valueAsNumber: true })} type="number" className="px-3 py-3.5 w-full bg-gray-100 rounded text-lg font-normal text-zinc-700" placeholder="Quantidade vendida: " min={1} />
-          </div>
-          <div>
-            <label htmlFor="#" className="font-medium text-xl text-black block pb-1.5">Região: </label>
-            <select {...register("region")} className="px-3 py-3.5 w-full bg-gray-100 rounded text-lg font-normal text-zinc-700">
-              <option value="Selecione uma região" label="Selecione uma região" disabled defaultChecked={true}></option>
-              <option value="NORTE" label="NORTE" />
-              <option value="NORDESTE" label="NORDESTE" />
-              <option value="CENTRO-OESTE" label="CENTRO-OESTE" />
-              <option value="SUDESTE" label="SUDESTE" />
-              <option value="SUL" label="SUL" />
-            </select>
-          </div>
-          <button className="px-3 py-3.5 w-full bg-zinc-900 rounded text-xl font-medium text-white cursor-pointer hover:bg-black transition">
-            Registrar Venda
-          </button>
-        </div>
-      </form>
-      <Toast ref={toastRef} />
-    </main>
-  )
+        </form>
+        <Toast ref={toastRef} />
+      </main>
+    )
 }
 
 
