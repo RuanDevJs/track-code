@@ -251,57 +251,78 @@ export default function Dashboard() {
   const summary = calculateSummary(sales);
 
   return (
-    <main className="p-5">
+    <main className="py-5 px-8">
       <div className="mt-3.5">
-        <h1 className="text-3xl text-zinc-700 uppercase border-b border-b-gray-300 pb-3.5">Vendas por Região — Visão Geral</h1>
-        <div className="grid grid-cols-2 gap-5 mt-3.5">
-          <div className="bg-orange-400 p-3.5 rounded" style={{ gridColumn: 'span 2' }}>
-            <h2 className="text-2xl text-center text-white font-bold">LUCRO POR REGIÃO</h2>
-            <ul className="flex items-center justify-center gap-3.5 mt-3.5">
-              <li className="text-white text-3xl bg-amber-700 py-1 px-3.5 rounded-full">
-                {summary.totalDeVendas.toLocaleString("pt-BR", {
-                  currency: "BRL",
-                  style: "currency"
-                })}</li>
-            </ul>
-          </div>
-          <div className="bg-orange-400 p-3.5 rounded">
-            <h2 className="text-2xl text-center text-white font-bold">REGIÕES MAIS VENDIDA</h2>
-            <ul className="flex items-center justify-center gap-3.5 mt-3.5">
-              {summary.regioesMaisVendas.map(region => <li className="text-white text-lg bg-amber-700 py-1 px-3.5 rounded-full" key={region}>{region}</li>)}
-            </ul>
-          </div>
-          <div className="bg-orange-500 p-3.5 rounded">
-            <h2 className="text-2xl text-center text-white font-bold">REGIÕES MENOS VENDIDA</h2>
-            <ul className="flex items-center justify-center gap-3.5 mt-3.5">
-              {summary.regioesMenosVendas.map(region => <li className="text-white text-lg bg-gray-700 py-1 px-3.5 rounded-full" key={region}>{region}</li>)}
-            </ul>
-          </div>
-          <div className="bg-orange-500 p-3.5 rounded">
-            <h2 className="text-2xl text-center text-white font-bold">QUANTIDADE POR REGIÃO</h2>
-            <ul className="flex items-center justify-center gap-3.5 mt-3.5">
-              {Object.entries(summary.quantidadePorRegiao).map(([region, regionTotal]) => {
-                return <li className="text-white text-lg bg-amber-700 py-1 px-3.5 rounded-full">{region}: {regionTotal} unidades</li>
-              })}
-            </ul>
-          </div>
-          <div className="bg-orange-400 p-3.5 rounded">
-            <h2 className="text-2xl text-center text-white font-bold">LUCRO POR REGIÃO</h2>
-            <ul className="flex items-center justify-center gap-3.5 mt-3.5">
-              {Object.entries(summary.quantidadePorRegiao).map(([region, regionTotal]) => {
-                return <li className="text-white text-lg bg-amber-700 py-1 px-3.5 rounded-full">{region}: {regionTotal.toLocaleString("pt-BR", {
-                  currency: "BRL",
-                  style: "currency"
-                })}</li>
-              })}
-            </ul>
+        <h1 className="text-xl text-black font-semibold pb-1.5">Bem vindo, Ruan Vitor 👋</h1>
+        <p className="text-base text-zinc-600 font-normal border-b border-b-gray-300 pb-2.5">
+          Veja de forma rápida o desempenho das vendas e regiões com melhores resultados...
+        </p>
+        <div className="mt-5">
+          <div className="grid grid-cols-5 gap-5 mt-3.5">
+            <div className="bg-amber-400 p-3.5 rounded">
+              <h2 className="text-lg text-zinc-800 font-normal">Total de Vendas</h2>
+              <ul className="flex items-center justify-center gap-3.5 mt-3.5">
+                <li className="text-white text-2xl font-medium bg-amber-500 py-0.5 px-3 rounded-full">
+                  {summary.totalDeVendas.toLocaleString("pt-BR", {
+                    currency: "BRL",
+                    style: "currency"
+                  })}
+                </li>
+              </ul>
+            </div>
+            <div className="bg-green-400 p-3.5 rounded">
+              <h2 className="text-lg text-zinc-800 font-normal">REGIÕES MAIS VENDIDA</h2>
+              <ul className="flex items-center justify-center gap-3.5 mt-3.5">
+                {summary.regioesMaisVendas.map(region => <li className="text-white text-2xl font-medium py-0.5 px-3 bg-green-500 rounded-full" key={region}>{region}</li>)}
+              </ul>
+            </div>
+            <div className="bg-blue-400 p-3.5 rounded">
+              <h2 className="text-lg text-zinc-800 font-normal">REGIÕES MENOS VENDIDA</h2>
+              <ul className="flex items-center justify-center gap-3.5 mt-3.5">
+                {summary.regioesMenosVendas.map(region => <li className="text-white text-lg bg-blue-300 py-0.5 px-3 bg-blue-500 rounded-full" key={region}>{region}</li>)}
+              </ul>
+            </div>
+            <div className="bg-esm-400 p-3.5 rounded">
+              <h2 className="text-2xl text-center text-white font-bold">QUANTIDADE POR REGIÃO</h2>
+              <ul className="flex items-center justify-center gap-3.5 mt-3.5">
+                {Object.entries(summary.quantidadePorRegiao).map(([region, regionTotal]) => {
+                  return <li className="text-white text-lg bg-amber-700 py-1 px-3.5 rounded-full">{region}: {regionTotal} unidades</li>
+                })}
+              </ul>
+            </div>
+
+            {/* <div className="bg-orange-500 p-3.5 rounded">
+              <h2 className="text-2xl text-center text-white font-bold">REGIÕES MENOS VENDIDA</h2>
+              <ul className="flex items-center justify-center gap-3.5 mt-3.5">
+                {summary.regioesMenosVendas.map(region => <li className="text-white text-lg bg-gray-700 py-1 px-3.5 rounded-full" key={region}>{region}</li>)}
+              </ul>
+            </div>
+            <div className="bg-orange-500 p-3.5 rounded">
+              <h2 className="text-2xl text-center text-white font-bold">QUANTIDADE POR REGIÃO</h2>
+              <ul className="flex items-center justify-center gap-3.5 mt-3.5">
+                {Object.entries(summary.quantidadePorRegiao).map(([region, regionTotal]) => {
+                  return <li className="text-white text-lg bg-amber-700 py-1 px-3.5 rounded-full">{region}: {regionTotal} unidades</li>
+                })}
+              </ul>
+            </div>
+            <div className="bg-orange-400 p-3.5 rounded">
+              <h2 className="text-2xl text-center text-white font-bold">LUCRO POR REGIÃO</h2>
+              <ul className="flex items-center justify-center gap-3.5 mt-3.5">
+                {Object.entries(summary.quantidadePorRegiao).map(([region, regionTotal]) => {
+                  return <li className="text-white text-lg bg-amber-700 py-1 px-3.5 rounded-full">{region}: {regionTotal.toLocaleString("pt-BR", {
+                    currency: "BRL",
+                    style: "currency"
+                  })}</li>
+                })}
+              </ul>
+            </div> */}
           </div>
         </div>
       </div>
-      <div className="mt-10">
+      {/* <div className="mt-10">
         <h1 className="text-3xl text-zinc-700 uppercase border-b border-b-gray-300 pb-3.5">Vendas por Região — Gráfico</h1>
         <ChartLucroPorRegiao sales={sales} />
-      </div>
+      </div> */}
     </main>
   )
 }
