@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import Loading from '@/app/Loading';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
+import Link from 'next/link';
 
 interface IProduct {
   id: string;
@@ -32,12 +33,20 @@ export default function Products() {
   if (isLoading && !isFetched) return <Loading />
 
   const { products } = data!;
-  console.log(products)
+
+  function QRCodeLink(product: IProduct) {
+    const URI = `${process.cwd()}/src/assets/${product.id}.png`
+    return <Link href={URI} download>Baixar QRCode</Link>
+  }
 
   return (
-    <main>
+    <main className='p-3.5'>
       <DataTable value={products}>
         <Column field='name' header="Produto" />
+        <Column field='codebar' header="Código de barra" />
+        <Column field='price' header="Preço" />
+        <Column field='created_at' header="Data de Criação" />
+        <Column field='' header="Baixar QRCode" body={ } />
       </DataTable>
     </main>
   )
