@@ -1,25 +1,50 @@
 "use client"
 import { useForm } from "react-hook-form";
-import { z } from "zod";
+import { int, z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useEffect, useRef } from "react";
 import { Toast } from "primereact/toast";
+import { useMutation } from "@tanstack/react-query";
+import API from "@/services/api";
+import { AxiosError } from "axios";
+import { useRouter } from "next/navigation";
 
 const formSchema = z.object({
   email: z.email("Email do usuário inválido!").min(5, "Email do usuário muito curto!")
 })
 
+interface IResponse {
+  id: string;
+}
+
 type TypeFormSchema = z.infer<typeof formSchema>
+
+async function authenticate(email: string) {
+  return await (await API.post<IResponse>("/producer/auth", { email })).data.id;
+}
 
 export default function Page() {
   const toastRef = useRef<Toast>(null);
   const { register, handleSubmit, formState } = useForm({
     resolver: zodResolver(formSchema)
   });
-  const { errors, disabled, isValid } = formState;
+  const router = useRouter();
+  const { errors, isValid } = formState;
+  const authMutation = useMutation({
+    mutationFn: async (email: string) => await authenticate(email),
+    onSuccess() {
+      router.push(`/admin/dashboard`)
+    },
+    onError(error) {
+      if (!toastRef.current) return;
+      if (error instanceof AxiosError && error.response) {
+        toastRef.current.show({ severity: "error", summary: "Erro ao acessar o Trackcode", detail: error.response.data.errors[0] })
+      }
+    }
+  })
 
   async function onSubmit(formValues: TypeFormSchema) {
-
+    await authMutation.mutateAsync(formValues.email)
   }
 
   useEffect(() => {
@@ -27,7 +52,8 @@ export default function Page() {
       if (toastRef.current) toastRef.current.show({ severity: "error", summary: "Erro ao acessar o Trackcode", detail: errors.email.message })
     }
   }, [errors])
-  console.log({ disabled, isValid })
+
+
   return (
     <main className='h-dvh bg-black flex items-center justify-center'>
       <div className='text-center space-y-2'>

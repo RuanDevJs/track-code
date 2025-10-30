@@ -3,14 +3,10 @@
 import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
 
-import { useParams } from "next/navigation";
 import Loading from "@/app/Loading";
 import { ChartTotalByRegion, ChartMostSaleByRegion, ChartLessSaleByRegion, ChartDays } from "./components/Charts";
-
-
-type TypeParams = {
-  producerId: string;
-}
+import { useAuth } from "./components/AuthContext";
+import API from "@/services/api";
 
 interface ISales {
   id: string;
@@ -236,11 +232,12 @@ function calculateSummary(sales: ISales[]) {
 }
 
 export default function Dashboard() {
-  const params = useParams() as TypeParams;
+  const auth = useAuth();
+
   const { data, isLoading, isFetched } = useQuery({
-    queryKey: [params.producerId],
+    queryKey: ["dashboard", auth.id],
     queryFn: async () => {
-      return await (await axios.get<IResponse>(`${process.env.NEXT_PUBLIC_BACKEND_URL}/sales/${params.producerId}`)).data.sales
+      return await (await API.get<IResponse>(`/sales/${auth.id}`)).data.sales
     }
   });
 
@@ -252,7 +249,7 @@ export default function Dashboard() {
   return (
     <main className="py-5 px-8">
       <div className="mt-3.5">
-        <h1 className="text-xl text-black font-semibold pb-1.5">Bem vindo, Ruan Vitor 👋</h1>
+        <h1 className="text-xl text-black font-semibold pb-1.5">Bem vindo, {auth.name} 👋</h1>
         <p className="text-base text-zinc-600 font-normal border-b border-b-gray-300 pb-2.5">
           Veja de forma rápida o desempenho das vendas e regiões com melhores resultados...
         </p>
