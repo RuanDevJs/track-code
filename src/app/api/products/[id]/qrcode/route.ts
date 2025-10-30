@@ -16,7 +16,7 @@ interface IContext {
 
 async function checkIfQRCodeAlreadyExists(productId: string) {
   try {
-    const imagePath = path.join(`${process.cwd()}/src/assets/${productId}.png`);
+    const imagePath = path.join(`${process.cwd()}/public/assets/${productId}.png`);
     const imageBuffer = fs.readFileSync(imagePath);
     return imageBuffer;
   } catch {
@@ -44,7 +44,7 @@ export async function GET(request: NextRequest, context: IContext) {
   const URL = `${process.env.QRCODE_REDIRECT_URL}/register-sale/${producer_id}/${id}`;
 
   if (bufferResult === undefined) {
-    await qrcode.toFile(`./src/assets/${params.data.id}.png`, URL);
+    await qrcode.toFile(`./public/assets/${params.data.id}.png`, URL);
   }
 
   const data = await qrcode.toBuffer(URL);

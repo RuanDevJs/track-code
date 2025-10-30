@@ -1,11 +1,15 @@
 "use client"
 import { useAuth } from '../dashboard/components/AuthContext'
 import API from '@/services/api';
+
 import { useQuery } from '@tanstack/react-query';
 import Loading from '@/app/Loading';
+
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
+
 import Link from 'next/link';
+import image from "../../../assets/a7e39c4f-0475-45d8-ba58-a55a91c0b134.png"
 
 interface IProduct {
   id: string;
@@ -35,18 +39,22 @@ export default function Products() {
   const { products } = data!;
 
   function QRCodeLink(product: IProduct) {
-    const URI = `${process.cwd()}/src/assets/${product.id}.png`
-    return <Link href={URI} download>Baixar QRCode</Link>
+    const URI = `/assets/${product.id}.png`
+    return (
+      <Link href={URI} download>
+        Baixar QR Code
+      </Link>
+    )
   }
 
   return (
-    <main className='p-3.5'>
+    <main>
       <DataTable value={products}>
         <Column field='name' header="Produto" />
         <Column field='codebar' header="Código de barra" />
         <Column field='price' header="Preço" />
         <Column field='created_at' header="Data de Criação" />
-        <Column field='' header="Baixar QRCode" body={ } />
+        <Column field='' header="Baixar QRCode" body={(product) => QRCodeLink(product)} />
       </DataTable>
     </main>
   )

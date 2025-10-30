@@ -24,82 +24,6 @@ interface IResponse {
   sales: ISales[];
 }
 
-function calculateSales(sales: ISales[]) {
-  const regioesTotais: Record<string, number> = {};
-  const regioesQuantidade: Record<string, number> = {};
-
-  let totalGeral = 0;
-
-  for (const sale of sales) {
-    const totalVenda = sale.price * sale.quantity;
-    totalGeral += totalVenda;
-
-    // Total de vendas por região
-    if (!regioesTotais[sale.region]) {
-      regioesTotais[sale.region] = 0;
-    }
-    regioesTotais[sale.region] += totalVenda;
-
-    // Quantidade total de unidades vendidas por região
-    if (!regioesQuantidade[sale.region]) {
-      regioesQuantidade[sale.region] = 0;
-    }
-    regioesQuantidade[sale.region] += sale.quantity;
-  }
-
-  // Achar maior e menor valor de vendas
-  const valores = Object.values(regioesTotais);
-  const maiorValor = Math.max(...valores);
-  const menorValor = Math.min(...valores);
-
-  const regioesMaior = Object.keys(regioesTotais).filter(
-    (regiao) => regioesTotais[regiao] === maiorValor
-  );
-
-  const regioesMenor = Object.keys(regioesTotais).filter(
-    (regiao) => regioesTotais[regiao] === menorValor
-  );
-
-  return {
-    regioesComMaiorVolume: regioesMaior,
-    regioesComMenorVolume: regioesMenor,
-    quantidadePorRegiao: regioesQuantidade,
-    totalDeVendas: totalGeral,
-    lucroPorRegiao: regioesTotais,
-  };
-}
-
-function calculateProducts(sales: ISales[]) {
-  const produtosTotais: Record<string, { name: string; quantidade: number }> = {};
-
-  // Soma total de unidades vendidas por produto
-  for (const sale of sales) {
-    if (!produtosTotais[sale.product_id]) {
-      produtosTotais[sale.product_id] = {
-        name: sale.name,
-        quantidade: 0,
-      };
-    }
-
-    produtosTotais[sale.product_id].quantidade += sale.quantity;
-  }
-
-  const produtosArray = Object.values(produtosTotais);
-
-  // Descobre maior e menor quantidade
-  const maiorQtd = Math.max(...produtosArray.map((p) => p.quantidade));
-  const menorQtd = Math.min(...produtosArray.map((p) => p.quantidade));
-
-  // Filtra produtos com base nisso
-  const maisVendidos = produtosArray.filter((p) => p.quantidade === maiorQtd);
-  const menosVendidos = produtosArray.filter((p) => p.quantidade === menorQtd);
-
-  return {
-    produtosMaisVendidos: maisVendidos,
-    produtosMenosVendidos: menosVendidos,
-  };
-}
-
 function calculateSummary(sales: ISales[]) {
   // ---- Totais por região ----
   const regioesTotais: Record<string, number> = {};
@@ -304,21 +228,3 @@ export default function Dashboard() {
     </main>
   )
 }
-
-// {
-//   --regioesMaisVendas: ['NORTE', 'SUDESTE'],
-//   --regioesMenosVendas: ['CENTRO-OESTE'],
-//   quantidadePorRegiao: { NORTE: 8, SUDESTE: 8, 'CENTRO-OESTE': 6 },
-//   --lucroPorRegiao: { NORTE: 159.2, SUDESTE: 159.2, 'CENTRO-OESTE': 119.4 },
-//   --totalDeVendas: 437.8,
-//   --produtosMaisVendidos: [
-//     { name: 'Coca Cola 2L', quantidade: 14, regiaoMaisVendida: 'NORTE', supermercadoMaisVendido: 'Supernosso' }
-//   ],
-//   produtosMenosVendidos: [
-//     { name: 'Fanta Laranja 2L', quantidade: 3, regiaoMaisVendida: 'SUL', supermercadoMaisVendido: 'BH' }
-//   ],
-//   dias: {
-//     maisVendido: { data: '2025-10-26', quantidade: 28 },
-//     menosVendido: { data: '2025-10-24', quantidade: 6 }
-//   }
-// }
