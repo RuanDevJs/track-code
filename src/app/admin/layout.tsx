@@ -31,6 +31,9 @@ export default async function layout({ children }: React.PropsWithChildren) {
           <li>
             <Link href={`/admin/products`} className='font-normal text-lg block'>Produtos cadastrados</Link>
           </li>
+          <li>
+            <Link href={`/admin/register-product`} className='font-normal text-lg block'>Cadastrar Produto</Link>
+          </li>
         </ul>
       </nav>
       <AuthProvider authenticatedUser={producer}>
