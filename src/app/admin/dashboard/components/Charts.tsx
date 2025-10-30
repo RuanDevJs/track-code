@@ -60,8 +60,8 @@ function calcularResumoGeralVendas(sales: Sale[]) {
 }
 
 export function ChartTotalByRegion({ sales }: { sales: Sale[] }) {
-  const [chartData, setChartData] = useState<any>({});
-  const [options, setOptions] = useState<any>({});
+  const [chartData, setChartData] = useState({});
+  const [options, setOptions] = useState({});
 
   useEffect(() => {
     const data = calcularResumoGeralVendas(sales)
@@ -81,7 +81,7 @@ export function ChartTotalByRegion({ sales }: { sales: Sale[] }) {
         legend: { labels: { color: "#495057" } },
       },
     });
-  }, []);
+  }, [sales]);
 
   return (
     <div className="card">
@@ -91,8 +91,8 @@ export function ChartTotalByRegion({ sales }: { sales: Sale[] }) {
 };
 
 export function ChartMostSaleByRegion({ sales }: { sales: Sale[] }) {
-  const [chartData, setChartData] = useState<any>({});
-  const [options, setOptions] = useState<any>({});
+  const [chartData, setChartData] = useState({});
+  const [options, setOptions] = useState({});
 
   useEffect(() => {
     const data = calcularResumoGeralVendas(sales);
@@ -104,24 +104,28 @@ export function ChartMostSaleByRegion({ sales }: { sales: Sale[] }) {
           label: "Quantidade vendida",
           data: Object.values(data.quantidadePorRegiao),
           backgroundColor: ["#42A5F5", "#66BB6A", "#FFA726", "#AB47BC"],
+          yAxisID: 'y',
+          tension: 0.4
         },
       ],
     });
 
     setOptions({
+      maintainAspectRatio: false,
+      aspectRatio: 0.6,
       plugins: { legend: { labels: { color: "#495057" } } },
     });
   }, [sales]);
 
   return (
     <div className="card">
-      <Chart type="bar" data={chartData} options={options} style={{ width: "100%", height: "400px" }} />
+      <Chart type="line" data={chartData} options={options} style={{ width: "100%", height: "400px" }} />
     </div>
   );
 }
 
 export function ChartLessSaleByRegion({ sales }: { sales: Sale[] }) {
-  const [chartData, setChartData] = useState<any>({});
+  const [chartData, setChartData] = useState({});
 
   useEffect(() => {
     const data = calcularResumoGeralVendas(sales);
@@ -141,14 +145,14 @@ export function ChartLessSaleByRegion({ sales }: { sales: Sale[] }) {
   }, [sales]);
 
   return (
-    <div className="card">
-      <Chart type="bar" data={chartData} style={{ width: "100%", height: "400px" }} />
+    <div className="card flex items-center justify-center">
+      <Chart type="doughnut" data={chartData} style={{ width: "100%", height: "500px", display: "flex", justifyContent: "center" }} />
     </div>
   );
 }
 
 export function ChartDays({ sales }: { sales: Sale[] }) {
-  const [chartData, setChartData] = useState<any>({});
+  const [chartData, setChartData] = useState({});
 
   useEffect(() => {
     const data = calcularResumoGeralVendas(sales);
