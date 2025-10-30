@@ -12,8 +12,15 @@ async function checkIfCodebarAlreadyExists(codebar: string) {
   }
 }
 
-export async function GET() {
-  const products = await knex("product").select("*")
+export async function GET(request: NextRequest) {
+  const products = await knex("product").select("*");
+
+  if (request.nextUrl.searchParams.has("producerId")) {
+    const producerId = request.nextUrl.searchParams.get("producerId");
+    const productsByProducerId = await knex("product").select("*").where("producer_id", producerId);
+    return NextResponse.json({ products: productsByProducerId }, { status: 200 })
+  }
+
   return NextResponse.json({ products }, { status: 200 })
 }
 
