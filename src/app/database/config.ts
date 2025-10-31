@@ -1,9 +1,9 @@
 import { Knex, knex as setupKnex } from "knex";
 
 export const config: Knex.Config = {
-  client: "sqlite3",
+  client: process.env.DB_CLIENT!,
   connection: {
-    filename: "./db/app.db",
+    filename: process.env.DB_PATH!,
   },
   useNullAsDefault: true,
   migrations: {
