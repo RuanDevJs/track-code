@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<h1 align="center"> Trackcode 🔥 </h1>
+<ul>
+  <li>
+    <p>Created by: <a href="https://www.linkedin.com/in/ruan-vitor-elp%C3%ADdio-61232b1b7/">  Ruan Vitor | Front End & Mobile Developer ⚡</a>  </p>
+  </li>
+ <li>
+    <p><strong>ᴘᴀꜱꜱɪᴏɴᴀᴛᴇ ᴀʙᴏᴜᴛ ᴄʜᴀɴɢɪɴɢ ᴛʜᴇ ᴡᴏʀʟᴅ ᴡɪᴛʜ ᴛᴇᴄʜɴᴏʟᴏɢʏ 🔥</strong></p>
+ </li>
+</ul>
 
-## Getting Started
+<h3> Technologies Stacks </h3>
 
-First, run the development server:
+![Next](https://img.shields.io/badge/next%20js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+
+<img width="1907" height="1080" alt="Screenshot from 2025-10-30 21-48-04" src="https://github.com/user-attachments/assets/c042de62-ea91-45c6-a015-c6e8e71711ae" />
+
+<h3> Overview 🚀 </h3>
+<p>
+<i>This project is a modern web application built using Next.js, TypeScript, and CSS It serves as a platform for me to enhance my front-end development skills, particularly in Next.js, TypeScript, and CSS, as well as in designing responsive, aesthetically pleasing UI components.</i>
+</p>
+
+<h3>Purpose</h3>
+<p><i>The main goal of this project is to improve my proficiency in front-end technologies. By working on this project, I aim to deepen my understanding of:</i></p>
+<ul>
+  <li>
+    Building and structuring applications with <strong>Next.js</strong>.
+  </li>
+  <li>
+    Leveraging <strong>TypeScript</strong> for enhanced code reliability
+  </li>
+  <li>
+    Creating dynamic and stylish UIs using <strong>CSS</strong>
+  </li>
+</ul>
+
+<h3>Run Locally</h3>
+
+<p>Clone the project</p>
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+  git clone https://github.com/RuanDevJs/track-code
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+<p>Go to the project directory</p>
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+  cd track-code
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+<code>Install dependencies</code>
 
-## Learn More
+```bash
+  yarn or npm install
+```
 
-To learn more about Next.js, take a look at the following resources:
+<code>Start the server</code>
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+  yarn dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+<h3><a href="https://www.linkedin.com/in/ruan-vitor-elpídio-61232b1b7/" alt="Linkedin">More about me</a></h3>
+<p><i>My name is Ruan Vitor, and I'm a 21-year-old <strong>Front-End & Mobile Developer</strong>. Since childhood, I've been passionate about exploring how technology can change the world.</i></p>
+<p><i>Since then, I have been studying <strong>TypeScript, React, and React Native,</strong> focusing on how they can be used in complex applications.</i></p>
+<p align="left">
+  💌 Would you like to talk to me ? You can send me a message ⤵️
+</p>
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<a href="https://www.linkedin.com/in/ruan-vitor-elp%C3%ADdio-61232b1b7/">![LinkedIn](https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)</a>
+<a href="https://dev.to/ruanvitor" alt="DevTo">![Dev.to blog](https://img.shields.io/badge/dev.to-0A0A0A?style=for-the-badge&logo=dev.to&logoColor=white)</a>
+<a href="https://ruandevjs.github.io/portfolio/" alt="Portfolio"> ![Portfolio](https://img.shields.io/badge/Portfolio-%23000000.svg?style=for-the-badge&logo=firefox&logoColor=#FF7139)</a>
