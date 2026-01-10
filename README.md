@@ -14,9 +14,10 @@
 ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-<img width="1907" height="1080" alt="Screenshot from 2025-10-30 21-48-04" src="https://github.com/user-attachments/assets/c042de62-ea91-45c6-a015-c6e8e71711ae" />
+https://github.com/user-attachments/assets/ee2a72d2-3108-434e-b7d4-eba299245f6a
 
 <h3> Overview 🚀 </h3>
+
 <p>
 <i>This project is a modern web application built using Next.js, TypeScript, and CSS It serves as a platform for me to enhance my front-end development skills, particularly in Next.js, TypeScript, and CSS, as well as in designing responsive, aesthetically pleasing UI components.</i>
 </p>
