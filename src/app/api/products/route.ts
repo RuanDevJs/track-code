@@ -8,6 +8,7 @@ import fs from "fs";
 
 import qrcode from "qrcode";
 import path from 'path';
+import env from "@/services/env";
 
 async function checkIfQRCodeAlreadyExists(productId: string) {
   try {
@@ -64,13 +65,14 @@ export async function POST(request: NextRequest) {
     console.log(product)
 
     const bufferResult = await checkIfQRCodeAlreadyExists(product.id);
-    const URL = `${process.env.QRCODE_REDIRECT_URL}/register-sale/${payload.data.producer_id}/${product.id}`;
+    const URL = `${env.QRCODE_REDIRECT_URL}/register-sale/${payload.data.producer_id}/${product.id}`;
 
     if (bufferResult === undefined) {
       await qrcode.toFile(`./public/assets/${product.id}.png`, URL);
     }
 
     const data = await qrcode.toBuffer(URL);
+    // @ts-ignore
     return new NextResponse(data, {
       status: 200,
       headers: {

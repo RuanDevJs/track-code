@@ -26,133 +26,137 @@ interface IResponse {
 
 function calculateSummary(sales: ISales[]) {
   // ---- Totais por região ----
-  const regioesTotais: Record<string, number> = {};
-  const regioesQuantidade: Record<string, number> = {};
-  let totalGeral = 0;
+  console.log({ sales })
+  if (sales && sales.length) {
+    console.log({ name: "Snow" })
+    const regioesTotais: Record<string, number> = {};
+    const regioesQuantidade: Record<string, number> = {};
+    let totalGeral = 0;
 
-  for (const sale of sales) {
-    const totalVenda = sale.price * sale.quantity;
-    totalGeral += totalVenda;
+    for (const sale of sales) {
+      const totalVenda = sale.price * sale.quantity;
+      totalGeral += totalVenda;
 
-    // total de vendas por região
-    if (!regioesTotais[sale.region]) regioesTotais[sale.region] = 0;
-    regioesTotais[sale.region] += totalVenda;
+      // total de vendas por região
+      if (!regioesTotais[sale.region]) regioesTotais[sale.region] = 0;
+      regioesTotais[sale.region] += totalVenda;
 
-    // quantidade por região
-    if (!regioesQuantidade[sale.region]) regioesQuantidade[sale.region] = 0;
-    regioesQuantidade[sale.region] += sale.quantity;
-  }
-
-  const valores = Object.values(regioesTotais);
-  const maiorValor = Math.max(...valores);
-  const menorValor = Math.min(...valores);
-
-  const regioesMaisVendas = Object.keys(regioesTotais).filter(
-    (r) => regioesTotais[r] === maiorValor
-  );
-  const regioesMenosVendas = Object.keys(regioesTotais).filter(
-    (r) => regioesTotais[r] === menorValor
-  );
-
-  // ---- Produtos mais e menos vendidos ----
-  const produtosTotais: Record<
-    string,
-    { name: string; quantidade: number; regioes: Record<string, number>; mercados: Record<string, number> }
-  > = {};
-
-  for (const sale of sales) {
-    if (!produtosTotais[sale.product_id]) {
-      produtosTotais[sale.product_id] = {
-        name: sale.name,
-        quantidade: 0,
-        regioes: {},
-        mercados: {},
-      };
+      // quantidade por região
+      if (!regioesQuantidade[sale.region]) regioesQuantidade[sale.region] = 0;
+      regioesQuantidade[sale.region] += sale.quantity;
     }
 
-    const produto = produtosTotais[sale.product_id];
-    produto.quantidade += sale.quantity;
+    const valores = Object.values(regioesTotais);
+    const maiorValor = Math.max(...valores);
+    const menorValor = Math.min(...valores);
 
-    // quantidade por região
-    if (!produto.regioes[sale.region]) produto.regioes[sale.region] = 0;
-    produto.regioes[sale.region] += sale.quantity;
+    const regioesMaisVendas = Object.keys(regioesTotais).filter(
+      (r) => regioesTotais[r] === maiorValor
+    );
+    const regioesMenosVendas = Object.keys(regioesTotais).filter(
+      (r) => regioesTotais[r] === menorValor
+    );
 
-    // quantidade por supermercado
-    if (!produto.mercados[sale.super_market]) produto.mercados[sale.super_market] = 0;
-    produto.mercados[sale.super_market] += sale.quantity;
+    // ---- Produtos mais e menos vendidos ----
+    const produtosTotais: Record<
+      string,
+      { name: string; quantidade: number; regioes: Record<string, number>; mercados: Record<string, number> }
+    > = {};
+
+    for (const sale of sales) {
+      if (!produtosTotais[sale.product_id]) {
+        produtosTotais[sale.product_id] = {
+          name: sale.name,
+          quantidade: 0,
+          regioes: {},
+          mercados: {},
+        };
+      }
+
+      const produto = produtosTotais[sale.product_id];
+      produto.quantidade += sale.quantity;
+
+      // quantidade por região
+      if (!produto.regioes[sale.region]) produto.regioes[sale.region] = 0;
+      produto.regioes[sale.region] += sale.quantity;
+
+      // quantidade por supermercado
+      if (!produto.mercados[sale.super_market]) produto.mercados[sale.super_market] = 0;
+      produto.mercados[sale.super_market] += sale.quantity;
+    }
+
+    const produtosArray = Object.values(produtosTotais);
+    const maiorQtd = Math.max(...produtosArray.map((p) => p.quantidade));
+    const menorQtd = Math.min(...produtosArray.map((p) => p.quantidade));
+
+    const produtosMaisVendidos = produtosArray
+      .filter((p) => p.quantidade === maiorQtd)
+      .map((p) => {
+        const regiaoMaisVendida = Object.entries(p.regioes).reduce(
+          (a, b) => (b[1] > a[1] ? b : a),
+          Object.entries(p.regioes)[0]
+        )[0];
+
+        const mercadoMaisVendido = Object.entries(p.mercados).reduce(
+          (a, b) => (b[1] > a[1] ? b : a),
+          Object.entries(p.mercados)[0]
+        )[0];
+
+        return {
+          name: p.name,
+          quantidade: p.quantidade,
+          regiaoMaisVendida,
+          supermercadoMaisVendido: mercadoMaisVendido,
+        };
+      });
+
+    const produtosMenosVendidos = produtosArray
+      .filter((p) => p.quantidade === menorQtd)
+      .map((p) => {
+        const regiaoMaisVendida = Object.entries(p.regioes).reduce(
+          (a, b) => (b[1] > a[1] ? b : a),
+          Object.entries(p.regioes)[0]
+        )[0];
+
+        const mercadoMaisVendido = Object.entries(p.mercados).reduce(
+          (a, b) => (b[1] > a[1] ? b : a),
+          Object.entries(p.mercados)[0]
+        )[0];
+
+        return {
+          name: p.name,
+          quantidade: p.quantidade,
+          regiaoMaisVendida,
+          supermercadoMaisVendido: mercadoMaisVendido,
+        };
+      });
+
+    // ---- Dias mais e menos vendidos ----
+    const vendasPorDia: Record<string, number> = {};
+    for (const sale of sales) {
+      const data = sale.created_at.split(" ")[0];
+      if (!vendasPorDia[data]) vendasPorDia[data] = 0;
+      vendasPorDia[data] += sale.quantity;
+    }
+
+    const dias = Object.entries(vendasPorDia);
+    const diaMaisVendido = dias.reduce((a, b) => (b[1] > a[1] ? b : a), dias[0]);
+    const diaMenosVendido = dias.reduce((a, b) => (b[1] < a[1] ? b : a), dias[0]);
+
+    return {
+      regioesMaisVendas,
+      regioesMenosVendas,
+      quantidadePorRegiao: regioesQuantidade,
+      totalDeVendas: totalGeral,
+      lucroPorRegiao: regioesTotais,
+      produtosMaisVendidos,
+      produtosMenosVendidos,
+      dias: {
+        maisVendido: { data: diaMaisVendido[0], quantidade: diaMaisVendido[1] },
+        menosVendido: { data: diaMenosVendido[0], quantidade: diaMenosVendido[1] },
+      },
+    };
   }
-
-  const produtosArray = Object.values(produtosTotais);
-  const maiorQtd = Math.max(...produtosArray.map((p) => p.quantidade));
-  const menorQtd = Math.min(...produtosArray.map((p) => p.quantidade));
-
-  const produtosMaisVendidos = produtosArray
-    .filter((p) => p.quantidade === maiorQtd)
-    .map((p) => {
-      const regiaoMaisVendida = Object.entries(p.regioes).reduce(
-        (a, b) => (b[1] > a[1] ? b : a),
-        Object.entries(p.regioes)[0]
-      )[0];
-
-      const mercadoMaisVendido = Object.entries(p.mercados).reduce(
-        (a, b) => (b[1] > a[1] ? b : a),
-        Object.entries(p.mercados)[0]
-      )[0];
-
-      return {
-        name: p.name,
-        quantidade: p.quantidade,
-        regiaoMaisVendida,
-        supermercadoMaisVendido: mercadoMaisVendido,
-      };
-    });
-
-  const produtosMenosVendidos = produtosArray
-    .filter((p) => p.quantidade === menorQtd)
-    .map((p) => {
-      const regiaoMaisVendida = Object.entries(p.regioes).reduce(
-        (a, b) => (b[1] > a[1] ? b : a),
-        Object.entries(p.regioes)[0]
-      )[0];
-
-      const mercadoMaisVendido = Object.entries(p.mercados).reduce(
-        (a, b) => (b[1] > a[1] ? b : a),
-        Object.entries(p.mercados)[0]
-      )[0];
-
-      return {
-        name: p.name,
-        quantidade: p.quantidade,
-        regiaoMaisVendida,
-        supermercadoMaisVendido: mercadoMaisVendido,
-      };
-    });
-
-  // ---- Dias mais e menos vendidos ----
-  const vendasPorDia: Record<string, number> = {};
-  for (const sale of sales) {
-    const data = sale.created_at.split(" ")[0];
-    if (!vendasPorDia[data]) vendasPorDia[data] = 0;
-    vendasPorDia[data] += sale.quantity;
-  }
-
-  const dias = Object.entries(vendasPorDia);
-  const diaMaisVendido = dias.reduce((a, b) => (b[1] > a[1] ? b : a), dias[0]);
-  const diaMenosVendido = dias.reduce((a, b) => (b[1] < a[1] ? b : a), dias[0]);
-
-  return {
-    regioesMaisVendas,
-    regioesMenosVendas,
-    quantidadePorRegiao: regioesQuantidade,
-    totalDeVendas: totalGeral,
-    lucroPorRegiao: regioesTotais,
-    produtosMaisVendidos,
-    produtosMenosVendidos,
-    dias: {
-      maisVendido: { data: diaMaisVendido[0], quantidade: diaMaisVendido[1] },
-      menosVendido: { data: diaMenosVendido[0], quantidade: diaMenosVendido[1] },
-    },
-  };
 }
 
 export default function Dashboard() {
@@ -183,7 +187,7 @@ export default function Dashboard() {
               <h2 className="text-lg text-zinc-800 font-normal">Total de Vendas</h2>
               <ul className="flex items-center justify-center gap-3.5 mt-3.5">
                 <li className="text-white text-2xl font-medium bg-amber-500 py-0.5 px-3 rounded-full">
-                  {summary.totalDeVendas.toLocaleString("pt-BR", {
+                  {summary?.totalDeVendas.toLocaleString("pt-BR", {
                     currency: "BRL",
                     style: "currency"
                   })}
@@ -193,13 +197,13 @@ export default function Dashboard() {
             <div className="bg-green-400 p-3.5 rounded">
               <h2 className="text-lg text-zinc-800 font-normal">REGIÕES MAIS VENDIDA</h2>
               <ul className="flex items-center justify-center gap-3.5 mt-3.5">
-                {summary.regioesMaisVendas.map(region => <li className="text-white text-lg font-medium py-0.5 px-3 bg-green-500 rounded-full" key={region}>{region}</li>)}
+                {summary?.regioesMaisVendas.map(region => <li className="text-white text-lg font-medium py-0.5 px-3 bg-green-500 rounded-full" key={region}>{region}</li>)}
               </ul>
             </div>
             <div className="bg-blue-400 p-3.5 rounded">
               <h2 className="text-lg text-zinc-800 font-normal">REGIÕES MENOS VENDIDA</h2>
               <ul className="flex items-center justify-center gap-3.5 mt-3.5">
-                {summary.regioesMenosVendas.map(region => <li className="text-white text-lg bg-blue-300 py-0.5 px-3 bg-blue-500 rounded-full" key={region}>{region}</li>)}
+                {summary?.regioesMenosVendas.map(region => <li className="text-white text-lg bg-blue-300 py-0.5 px-3 bg-blue-500 rounded-full" key={region}>{region}</li>)}
               </ul>
             </div>
           </div>

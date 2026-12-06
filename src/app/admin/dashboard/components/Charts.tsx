@@ -64,23 +64,25 @@ export function ChartTotalByRegion({ sales }: { sales: Sale[] }) {
   const [options, setOptions] = useState({});
 
   useEffect(() => {
-    const data = calcularResumoGeralVendas(sales)
-
-    setChartData({
-      labels: Object.keys(data.lucroPorRegiao),
-      datasets: [
-        {
-          label: "Lucro total (R$)",
-          data: Object.values(data.lucroPorRegiao),
-          backgroundColor: ["#42A5F5", "#66BB6A", "#FFA726", "#AB47BC"],
+    if (sales && sales.length) {
+      const data = calcularResumoGeralVendas(sales)
+      setChartData({
+        labels: Object.keys(data.lucroPorRegiao),
+        datasets: [
+          {
+            label: "Lucro total (R$)",
+            data: Object.values(data.lucroPorRegiao),
+            backgroundColor: ["#42A5F5", "#66BB6A", "#FFA726", "#AB47BC"],
+          },
+        ],
+      });
+      setOptions({
+        plugins: {
+          legend: { labels: { color: "#495057" } },
         },
-      ],
-    });
-    setOptions({
-      plugins: {
-        legend: { labels: { color: "#495057" } },
-      },
-    });
+      });
+    }
+
   }, [sales]);
 
   return (
@@ -155,20 +157,22 @@ export function ChartDays({ sales }: { sales: Sale[] }) {
   const [chartData, setChartData] = useState({});
 
   useEffect(() => {
-    const data = calcularResumoGeralVendas(sales);
-    const labels = [data.diaMaisVendido[0], data.diaMenosVendido[0]];
-    const valores = [data.diaMaisVendido[1], data.diaMenosVendido[1]];
+    if (sales && sales.length) {
+      const data = calcularResumoGeralVendas(sales);
+      const labels = [data.diaMaisVendido[0], data.diaMenosVendido[0]];
+      const valores = [data.diaMaisVendido[1], data.diaMenosVendido[1]];
 
-    setChartData({
-      labels,
-      datasets: [
-        {
-          label: "Total vendido (R$)",
-          data: valores,
-          backgroundColor: ["#4CAF50", "#EF5350"],
-        },
-      ],
-    });
+      setChartData({
+        labels,
+        datasets: [
+          {
+            label: "Total vendido (R$)",
+            data: valores,
+            backgroundColor: ["#4CAF50", "#EF5350"],
+          },
+        ],
+      });
+    }
   }, [sales]);
 
   return (

@@ -7,6 +7,7 @@ import path from 'path';
 
 import { z } from "zod";
 import { knex } from "@/app/database/config";
+import env from "@/services/env";
 
 interface IContext {
   params: Promise<{
@@ -41,13 +42,14 @@ export async function GET(request: NextRequest, context: IContext) {
   console.log(product)
 
   const bufferResult = await checkIfQRCodeAlreadyExists(params.data.id);
-  const URL = `${process.env.QRCODE_REDIRECT_URL}/register-sale/${producer_id}/${id}`;
+  const URL = `${env.QRCODE_REDIRECT_URL}/register-sale/${producer_id}/${id}`;
 
   if (bufferResult === undefined) {
     await qrcode.toFile(`./public/assets/${params.data.id}.png`, URL);
   }
 
   const data = await qrcode.toBuffer(URL);
+  //@ts-ignore
   return new NextResponse(data, {
     status: 200,
     headers: {
