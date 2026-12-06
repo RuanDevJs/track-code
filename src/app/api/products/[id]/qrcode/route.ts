@@ -45,6 +45,7 @@ export async function GET(request: NextRequest, context: IContext) {
   const URL = `${env.QRCODE_REDIRECT_URL}/register-sale/${producer_id}/${id}`;
 
   if (bufferResult === undefined) {
+    fs.mkdirSync(path.join(process.cwd(), "public/assets"), { recursive: true });
     await qrcode.toFile(`./public/assets/${params.data.id}.png`, URL);
   }
 

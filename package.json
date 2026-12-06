@@ -2,11 +2,16 @@
   "name": "track-code",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev --webpack",
     "dev:knex": "node --no-warnings --import tsx ./node_modules/.bin/knex",
+    "migrate": "node --no-warnings --import tsx ./node_modules/.bin/knex migrate:latest",
     "build": "next build --webpack",
-    "start": "next start",
+    "start": "next start --hostname 0.0.0.0",
+    "start:prod": "npm run migrate && npm run start",
     "lint": "eslint"
   },
   "dependencies": {
@@ -26,6 +31,7 @@
     "react-dom": "19.2.0",
     "react-hook-form": "^7.65.0",
     "sqlite3": "^5.1.7",
+    "tsx": "^4.20.6",
     "zod": "^4.1.12"
   },
   "devDependencies": {
@@ -36,7 +42,6 @@
     "eslint": "^9",
     "eslint-config-next": "16.0.0",
     "tailwindcss": "^4",
-    "tsx": "^4.20.6",
     "typescript": "^5"
   }
 }

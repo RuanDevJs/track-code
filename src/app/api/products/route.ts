@@ -68,6 +68,7 @@ export async function POST(request: NextRequest) {
     const URL = `${env.QRCODE_REDIRECT_URL}/register-sale/${payload.data.producer_id}/${product.id}`;
 
     if (bufferResult === undefined) {
+      fs.mkdirSync(path.join(process.cwd(), "public/assets"), { recursive: true });
       await qrcode.toFile(`./public/assets/${product.id}.png`, URL);
     }
 

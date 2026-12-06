@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["knex", "sqlite3"],
   webpack: (config) => {
     config.externals.push({
-      knex: "commonjs knex", // impede que o Next tente empacotar o Knex
+      knex: "commonjs knex",
+      sqlite3: "commonjs sqlite3",
     });
     return config;
   },
